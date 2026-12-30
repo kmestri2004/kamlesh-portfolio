@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
     github: "https://github.com/kmestri2004",
     linkedin: "https://www.linkedin.com/in/kamlesh-mestri-455b3a257",
   },
-  location: "Kudal, Maharashtra, India",
+  location: "Sawantwadi, Maharashtra, India",
 };
 
 export const NAV_LINKS = [

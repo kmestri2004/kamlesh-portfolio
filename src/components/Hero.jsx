@@ -8,6 +8,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
 } from "./Icons";
+import { FloatingDots } from "./ui/floating-dots";
 
 export default function Hero() {
   const [resumeNotice, setResumeNotice] = useState("");
@@ -45,13 +46,33 @@ export default function Hero() {
       tabIndex={-1}
       className="relative flex min-h-[min(calc(100svh-4.5rem),54rem)] flex-col justify-between overflow-x-clip bg-canvas"
     >
+      {/* Whisper-quiet slow drifting technical grid across Hero background */}
+      <div
+        aria-hidden="true"
+        className="hero-tech-grid-wrap pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="hero-tech-grid absolute" />
+      </div>
+
       {/* Subtle architectural grid accent on desktop right edge */}
       <div
         aria-hidden="true"
-        className="hero-grid-pattern pointer-events-none absolute top-0 right-0 hidden h-[68%] w-[34%] border-b border-l border-line opacity-70 lg:block"
+        className="hero-grid-pattern pointer-events-none absolute top-0 right-0 z-0 hidden h-[68%] w-[34%] border-b border-l border-line opacity-70 lg:block"
       />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
+      {/* Floating particles & faint topology lines scoped strictly to Hero background */}
+      <FloatingDots
+        count={40}
+        mobileCount={18}
+        minRadius={2}
+        maxRadius={4}
+        minSpeed={0.18}
+        maxSpeed={0.5}
+        connectDistance={165}
+        className="z-0 text-ink opacity-[0.42]"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -186,7 +207,7 @@ export default function Hero() {
       </div>
 
       {/* Editorial bottom scroll cue */}
-      <div className="border-t border-line">
+      <div className="relative z-20 border-t border-line">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted sm:px-8 lg:px-12">
           <span>Developer · Cloud &amp; DevOps · Educator</span>
           <a
