@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-muted: #737373;
+  --color-muted-surface: #595959;
+  --color-line: #e5e5e5;
+  --color-line-strong: #111111;
+
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --header-height: 4.5rem;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: var(--header-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #111111;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--header-height);
+  }
+
+  section[id]:focus {
+    outline: none;
+  }
+}
+
+/* Native scrollspy via scroll-target-group with .target-current fallback */
+.nav-scrollspy {
+  scroll-target-group: auto;
+}
+
+.nav-scrollspy a:is(:target-current, .target-current) {
+  color: #111111;
+  font-weight: 600;
+}
+
+.nav-scrollspy a:is(:target-current, .target-current)::after {
+  transform: scaleX(1);
+}
+
+/* State-aware sticky header container query */
+.site-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+.site-header-bar {
+  background-color: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5e5e5;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header-bar {
+    background-color: #ffffff;
+    border-bottom-color: #111111;
+  }
+}
+
+.site-header-shell.is-stuck .site-header-bar {
+  background-color: #ffffff;
+  border-bottom-color: #111111;
+}
+
+/* Subtle architectural grid accent for Hero (pure CSS, zero gradients) */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, #e5e5e5 1px, transparent 1px),
+    linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Accessible post-interaction validation styles (monochrome editorial) */
+.field-error {
+  display: none;
+}
+
+.form-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #111111;
+  border-width: 1.5px;
+  background-color: #f7f7f7;
+}
+
+.form-control:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+/* Subtle print styling for recruiters printing the page */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+}
