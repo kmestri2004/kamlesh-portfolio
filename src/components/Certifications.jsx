@@ -8,7 +8,7 @@ export default function Certifications() {
     <section
       id="certifications"
       tabIndex={-1}
-      className="border-t border-[#E5E5E5] bg-[#F7F7F7] py-20 sm:py-24 lg:py-32"
+      className="border-t border-line bg-surface py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <SectionHeader
@@ -17,7 +17,7 @@ export default function Certifications() {
           heading="Credentials & coursework."
         />
 
-        <ul className="divide-y divide-[#E5E5E5] border border-[#E5E5E5] bg-white">
+        <ul className="divide-y divide-line border border-line bg-card">
           {CERTIFICATIONS.map((cert, idx) => (
             <motion.li
               key={cert.id}
@@ -29,26 +29,26 @@ export default function Certifications() {
                 delay: idx * 0.04,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="grid grid-cols-1 gap-4 p-6 transition-colors hover:bg-[#FAFAFA] sm:grid-cols-12 sm:items-center sm:gap-6 sm:p-7"
+              className="grid grid-cols-1 gap-4 p-6 transition-colors hover:bg-card-hover sm:grid-cols-12 sm:items-center sm:gap-6 sm:p-7"
             >
               <div className="sm:col-span-6">
-                <h3 className="text-base font-bold tracking-[-0.015em] text-[#111111] sm:text-lg">
+                <h3 className="text-base font-bold tracking-[-0.015em] text-ink sm:text-lg">
                   {cert.title}
                 </h3>
-                <p className="mt-1 text-sm text-[#595959]">{cert.issuer}</p>
+                <p className="mt-1 text-sm text-secondary">{cert.issuer}</p>
                 {cert.credentialId && (
-                  <p className="mt-2 font-mono text-[11px] break-all text-[#737373]">
+                  <p className="mt-2 font-mono text-[11px] break-all text-muted">
                     Credential ID: {cert.credentialId}
                   </p>
                 )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3 sm:col-span-3">
-                <span className="font-mono text-xs text-[#595959]">
+                <span className="font-mono text-xs text-secondary">
                   {cert.date}
                 </span>
                 {cert.score && (
-                  <span className="border border-[#111111] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#111111]">
+                  <span className="border border-accent px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                     Score: {cert.score}
                   </span>
                 )}
@@ -61,13 +61,13 @@ export default function Certifications() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Verify credential for ${cert.title}`}
-                    className="inline-flex items-center gap-1.5 border border-[#111111] px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-[#111111] hover:text-white"
+                    className="inline-flex items-center gap-1.5 border border-accent px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-accent hover:text-accent-fg"
                   >
                     <span>Verify Credential</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#737373]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                     Certificate Completed
                   </span>
                 )}

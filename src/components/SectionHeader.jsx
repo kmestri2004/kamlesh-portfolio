@@ -17,12 +17,12 @@ export default function SectionHeader({
     >
       <p
         className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] ${
-          dark ? "text-neutral-400" : "text-[#595959]"
+          dark ? "text-band-muted" : "text-muted"
         }`}
       >
         <span>{index}</span>
         <span
-          className={`inline-block h-px w-8 ${dark ? "bg-neutral-500" : "bg-[#111111]"}`}
+          className={`inline-block h-px w-8 ${dark ? "bg-band-muted" : "bg-accent"}`}
           aria-hidden="true"
         />
         <span>{label}</span>
@@ -30,7 +30,7 @@ export default function SectionHeader({
 
       <h2
         className={`mt-5 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-5xl ${
-          dark ? "text-white" : "text-[#111111]"
+          dark ? "text-band-ink" : "text-ink"
         }`}
       >
         {heading}
@@ -39,7 +39,7 @@ export default function SectionHeader({
       {description && (
         <p
           className={`mt-4 max-w-2xl text-base leading-7 ${
-            dark ? "text-neutral-300" : "text-[#595959]"
+            dark ? "text-band-secondary" : "text-secondary"
           }`}
         >
           {description}

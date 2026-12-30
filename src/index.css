@@ -1,13 +1,29 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #111111;
-  --color-canvas: #ffffff;
-  --color-surface: #f7f7f7;
-  --color-muted: #737373;
-  --color-muted-surface: #595959;
-  --color-line: #e5e5e5;
-  --color-line-strong: #111111;
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-card: var(--theme-card);
+  --color-card-hover: var(--theme-card-hover);
+  --color-ink: var(--theme-ink);
+  --color-secondary: var(--theme-secondary);
+  --color-muted: var(--theme-muted);
+  --color-display-muted: var(--theme-display-muted);
+  --color-line: var(--theme-line);
+  --color-line-strong: var(--theme-line-strong);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-fg: var(--theme-accent-fg);
+
+  --color-band-bg: var(--theme-band-bg);
+  --color-band-surface: var(--theme-band-surface);
+  --color-band-ink: var(--theme-band-ink);
+  --color-band-secondary: var(--theme-band-secondary);
+  --color-band-muted: var(--theme-band-muted);
+  --color-band-line: var(--theme-band-line);
+  --color-band-btn-bg: var(--theme-band-btn-bg);
+  --color-band-btn-fg: var(--theme-band-btn-fg);
+  --color-band-btn-hover: var(--theme-band-btn-hover);
 
   --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -16,14 +32,171 @@
 :root {
   --header-height: 4.5rem;
   color-scheme: light;
+
+  /* Raw light tokens */
+  --l-canvas: #ffffff;
+  --l-surface: #f7f7f7;
+  --l-card: #ffffff;
+  --l-card-hover: #fafafa;
+  --l-ink: #111111;
+  --l-secondary: #525252;
+  --l-muted: #666666;
+  --l-display-muted: #a3a3a3;
+  --l-line: #e5e5e5;
+  --l-line-strong: #d4d4d4;
+  --l-accent: #111111;
+  --l-accent-hover: #262626;
+  --l-accent-fg: #ffffff;
+  --l-band-bg: #111111;
+  --l-band-surface: rgb(255 255 255 / 0.04);
+  --l-band-ink: #ffffff;
+  --l-band-secondary: #d4d4d4;
+  --l-band-muted: #a3a3a3;
+  --l-band-line: rgb(255 255 255 / 0.16);
+  --l-band-btn-bg: #ffffff;
+  --l-band-btn-fg: #111111;
+  --l-band-btn-hover: #e5e5e5;
+  --l-header-bg: rgb(255 255 255 / 0.92);
+  --l-header-bg-stuck: #ffffff;
+  --l-footer-bg: #111111;
+  --l-scrollbar-thumb: #8a8a8a;
+  --l-scrollbar-track: #f0f0f0;
+
+  /* Raw dark tokens (deep charcoal monochrome) */
+  --d-canvas: #0a0a0a;
+  --d-surface: #121212;
+  --d-card: #161616;
+  --d-card-hover: #1c1c1c;
+  --d-ink: #f5f5f5;
+  --d-secondary: #c4c4c4;
+  --d-muted: #9a9a9a;
+  --d-display-muted: #525252;
+  --d-line: #262626;
+  --d-line-strong: #404040;
+  --d-accent: #f5f5f5;
+  --d-accent-hover: #dcdcdc;
+  --d-accent-fg: #0a0a0a;
+  --d-band-bg: #141414;
+  --d-band-surface: rgb(255 255 255 / 0.03);
+  --d-band-ink: #f5f5f5;
+  --d-band-secondary: #c4c4c4;
+  --d-band-muted: #9a9a9a;
+  --d-band-line: #2a2a2a;
+  --d-band-btn-bg: #f5f5f5;
+  --d-band-btn-fg: #0a0a0a;
+  --d-band-btn-hover: #dcdcdc;
+  --d-header-bg: rgb(10 10 10 / 0.88);
+  --d-header-bg-stuck: #0a0a0a;
+  --d-footer-bg: #050505;
+  --d-scrollbar-thumb: #525252;
+  --d-scrollbar-track: #121212;
+
+  /* Active tokens — default light fallback */
+  --theme-canvas: var(--l-canvas);
+  --theme-surface: var(--l-surface);
+  --theme-card: var(--l-card);
+  --theme-card-hover: var(--l-card-hover);
+  --theme-ink: var(--l-ink);
+  --theme-secondary: var(--l-secondary);
+  --theme-muted: var(--l-muted);
+  --theme-display-muted: var(--l-display-muted);
+  --theme-line: var(--l-line);
+  --theme-line-strong: var(--l-line-strong);
+  --theme-accent: var(--l-accent);
+  --theme-accent-hover: var(--l-accent-hover);
+  --theme-accent-fg: var(--l-accent-fg);
+  --theme-band-bg: var(--l-band-bg);
+  --theme-band-surface: var(--l-band-surface);
+  --theme-band-ink: var(--l-band-ink);
+  --theme-band-secondary: var(--l-band-secondary);
+  --theme-band-muted: var(--l-band-muted);
+  --theme-band-line: var(--l-band-line);
+  --theme-band-btn-bg: var(--l-band-btn-bg);
+  --theme-band-btn-fg: var(--l-band-btn-fg);
+  --theme-band-btn-hover: var(--l-band-btn-hover);
+  --theme-header-bg: var(--l-header-bg);
+  --theme-header-bg-stuck: var(--l-header-bg-stuck);
+  --theme-footer-bg: var(--l-footer-bg);
+  --theme-scrollbar-thumb: var(--l-scrollbar-thumb);
+  --theme-scrollbar-track: var(--l-scrollbar-track);
+
+  /* Sync CSS color-scheme with manual <meta name="color-scheme"> override */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+}
+
+/* Explicit manual dark mode tokens (ignores OS prefers-color-scheme) */
+:root[data-theme="dark"] {
+  --theme-canvas: var(--d-canvas);
+  --theme-surface: var(--d-surface);
+  --theme-card: var(--d-card);
+  --theme-card-hover: var(--d-card-hover);
+  --theme-ink: var(--d-ink);
+  --theme-secondary: var(--d-secondary);
+  --theme-muted: var(--d-muted);
+  --theme-display-muted: var(--d-display-muted);
+  --theme-line: var(--d-line);
+  --theme-line-strong: var(--d-line-strong);
+  --theme-accent: var(--d-accent);
+  --theme-accent-hover: var(--d-accent-hover);
+  --theme-accent-fg: var(--d-accent-fg);
+  --theme-band-bg: var(--d-band-bg);
+  --theme-band-surface: var(--d-band-surface);
+  --theme-band-ink: var(--d-band-ink);
+  --theme-band-secondary: var(--d-band-secondary);
+  --theme-band-muted: var(--d-band-muted);
+  --theme-band-line: var(--d-band-line);
+  --theme-band-btn-bg: var(--d-band-btn-bg);
+  --theme-band-btn-fg: var(--d-band-btn-fg);
+  --theme-band-btn-hover: var(--d-band-btn-hover);
+  --theme-header-bg: var(--d-header-bg);
+  --theme-header-bg-stuck: var(--d-header-bg-stuck);
+  --theme-footer-bg: var(--d-footer-bg);
+  --theme-scrollbar-thumb: var(--d-scrollbar-thumb);
+  --theme-scrollbar-track: var(--d-scrollbar-track);
+}
+
+/* Modern light-dark() resolution (follows computed color-scheme automatically) */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --theme-canvas: light-dark(var(--l-canvas), var(--d-canvas));
+    --theme-surface: light-dark(var(--l-surface), var(--d-surface));
+    --theme-card: light-dark(var(--l-card), var(--d-card));
+    --theme-card-hover: light-dark(var(--l-card-hover), var(--d-card-hover));
+    --theme-ink: light-dark(var(--l-ink), var(--d-ink));
+    --theme-secondary: light-dark(var(--l-secondary), var(--d-secondary));
+    --theme-muted: light-dark(var(--l-muted), var(--d-muted));
+    --theme-display-muted: light-dark(var(--l-display-muted), var(--d-display-muted));
+    --theme-line: light-dark(var(--l-line), var(--d-line));
+    --theme-line-strong: light-dark(var(--l-line-strong), var(--d-line-strong));
+    --theme-accent: light-dark(var(--l-accent), var(--d-accent));
+    --theme-accent-hover: light-dark(var(--l-accent-hover), var(--d-accent-hover));
+    --theme-accent-fg: light-dark(var(--l-accent-fg), var(--d-accent-fg));
+    --theme-band-bg: light-dark(var(--l-band-bg), var(--d-band-bg));
+    --theme-band-surface: light-dark(var(--l-band-surface), var(--d-band-surface));
+    --theme-band-ink: light-dark(var(--l-band-ink), var(--d-band-ink));
+    --theme-band-secondary: light-dark(var(--l-band-secondary), var(--d-band-secondary));
+    --theme-band-muted: light-dark(var(--l-band-muted), var(--d-band-muted));
+    --theme-band-line: light-dark(var(--l-band-line), var(--d-band-line));
+    --theme-band-btn-bg: light-dark(var(--l-band-btn-bg), var(--d-band-btn-bg));
+    --theme-band-btn-fg: light-dark(var(--l-band-btn-fg), var(--d-band-btn-fg));
+    --theme-band-btn-hover: light-dark(var(--l-band-btn-hover), var(--d-band-btn-hover));
+    --theme-header-bg: light-dark(var(--l-header-bg), var(--d-header-bg));
+    --theme-header-bg-stuck: light-dark(var(--l-header-bg-stuck), var(--d-header-bg-stuck));
+    --theme-footer-bg: light-dark(var(--l-footer-bg), var(--d-footer-bg));
+    --theme-scrollbar-thumb: light-dark(var(--l-scrollbar-thumb), var(--d-scrollbar-thumb));
+    --theme-scrollbar-track: light-dark(var(--l-scrollbar-track), var(--d-scrollbar-track));
+  }
 }
 
 @layer base {
   html {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     font-family: var(--font-sans);
     scroll-padding-top: var(--header-height);
+    scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -36,19 +209,19 @@
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     min-height: 100svh;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--theme-accent);
+    color: var(--theme-accent-fg);
   }
 
   :focus-visible {
-    outline: 2px solid #111111;
+    outline: 2px solid var(--theme-accent);
     outline-offset: 3px;
   }
 
@@ -61,13 +234,43 @@
   }
 }
 
+/* Smooth scoped transitions only during active user theme switches (no initial flash, no scrollbar flicker) */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transitioning,
+  html.theme-transitioning body,
+  html.theme-transitioning section,
+  html.theme-transitioning header,
+  html.theme-transitioning footer,
+  html.theme-transitioning article,
+  html.theme-transitioning nav,
+  html.theme-transitioning div,
+  html.theme-transitioning a,
+  html.theme-transitioning button,
+  html.theme-transitioning input,
+  html.theme-transitioning textarea,
+  html.theme-transitioning li,
+  html.theme-transitioning p,
+  html.theme-transitioning h1,
+  html.theme-transitioning h2,
+  html.theme-transitioning h3,
+  html.theme-transitioning h4,
+  html.theme-transitioning span,
+  html.theme-transitioning dl,
+  html.theme-transitioning dt,
+  html.theme-transitioning dd {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 /* Native scrollspy via scroll-target-group with .target-current fallback */
 .nav-scrollspy {
   scroll-target-group: auto;
 }
 
 .nav-scrollspy a:is(:target-current, .target-current) {
-  color: #111111;
+  color: var(--theme-ink);
   font-weight: 600;
 }
 
@@ -85,29 +288,29 @@
 }
 
 .site-header-bar {
-  background-color: rgb(255 255 255 / 0.94);
+  background-color: var(--theme-header-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--theme-line);
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 @container site-header scroll-state(stuck: top) {
   .site-header-bar {
-    background-color: #ffffff;
-    border-bottom-color: #111111;
+    background-color: var(--theme-header-bg-stuck);
+    border-bottom-color: var(--theme-accent);
   }
 }
 
 .site-header-shell.is-stuck .site-header-bar {
-  background-color: #ffffff;
-  border-bottom-color: #111111;
+  background-color: var(--theme-header-bg-stuck);
+  border-bottom-color: var(--theme-accent);
 }
 
 /* Subtle architectural grid accent for Hero (pure CSS, zero gradients) */
 .hero-grid-pattern {
   background-image:
-    linear-gradient(to right, #e5e5e5 1px, transparent 1px),
-    linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+    linear-gradient(to right, var(--theme-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-line) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -117,9 +320,9 @@
 }
 
 .form-control:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #111111;
+  border-color: var(--theme-accent);
   border-width: 1.5px;
-  background-color: #f7f7f7;
+  background-color: var(--theme-surface);
 }
 
 .form-control:is(:user-invalid, .user-invalid-fallback) + .field-error {
@@ -131,6 +334,17 @@
   header,
   .no-print {
     display: none !important;
+  }
+
+  :root {
+    color-scheme: light !important;
+    --theme-canvas: #ffffff !important;
+    --theme-surface: #f7f7f7 !important;
+    --theme-card: #ffffff !important;
+    --theme-ink: #111111 !important;
+    --theme-secondary: #525252 !important;
+    --theme-muted: #666666 !important;
+    --theme-line: #e5e5e5 !important;
   }
 
   body {

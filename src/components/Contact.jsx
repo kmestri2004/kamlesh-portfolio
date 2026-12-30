@@ -183,7 +183,7 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="border-t border-[#E5E5E5] bg-white py-20 sm:py-24 lg:py-32"
+      className="border-t border-line bg-canvas py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
@@ -202,26 +202,26 @@ export default function Contact() {
               description="Open to technical conversations, collaboration on Cloud & DevOps projects, or discussions around Computer Science and Robotics education."
             />
 
-            <div className="divide-y divide-[#E5E5E5] border-y border-[#E5E5E5]">
+            <div className="divide-y divide-line border-y border-line">
               {/* Email row (configurable) */}
               <div className="flex items-center justify-between gap-4 py-5">
                 <div className="flex items-center gap-3">
-                  <MailIcon className="h-4 w-4 text-[#111111]" />
+                  <MailIcon className="h-4 w-4 text-ink" />
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                       Email
                     </p>
                     {hasEmail ? (
                       <a
                         href={`mailto:${SITE_CONFIG.email}`}
-                        className="mt-0.5 block text-sm font-medium text-[#111111] hover:underline"
+                        className="mt-0.5 block text-sm font-medium text-ink hover:underline"
                       >
                         {SITE_CONFIG.email}
                       </a>
                     ) : (
-                      <p className="mt-0.5 text-sm text-[#595959]">
+                      <p className="mt-0.5 text-sm text-secondary">
                         Configurable in{" "}
-                        <code className="font-mono text-xs text-[#111111]">
+                        <code className="font-mono text-xs text-ink">
                           src/data/portfolio.js
                         </code>
                       </p>
@@ -235,20 +235,20 @@ export default function Contact() {
                 href={socials.github}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:bg-[#F7F7F7] hover:px-2"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:bg-surface hover:px-2"
               >
                 <div className="flex items-center gap-3">
-                  <GitHubIcon className="h-4 w-4 text-[#111111]" />
+                  <GitHubIcon className="h-4 w-4 text-ink" />
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                       GitHub
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-[#111111]">
+                    <p className="mt-0.5 text-sm font-medium text-ink">
                       github.com/kmestri2004
                     </p>
                   </div>
                 </div>
-                <ArrowUpRightIcon className="h-4 w-4 text-[#737373] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111111]" />
+                <ArrowUpRightIcon className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
               </a>
 
               {/* LinkedIn row (configurable) */}
@@ -257,29 +257,29 @@ export default function Contact() {
                   href={socials.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 py-5 transition-colors hover:bg-[#F7F7F7] hover:px-2"
+                  className="group flex items-center justify-between gap-4 py-5 transition-colors hover:bg-surface hover:px-2"
                 >
                   <div className="flex items-center gap-3">
-                    <LinkedInIcon className="h-4 w-4 text-[#111111]" />
+                    <LinkedInIcon className="h-4 w-4 text-ink" />
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                         LinkedIn
                       </p>
-                      <p className="mt-0.5 text-sm font-medium text-[#111111]">
+                      <p className="mt-0.5 text-sm font-medium text-ink">
                         Connect on LinkedIn
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRightIcon className="h-4 w-4 text-[#737373] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111111]" />
+                  <ArrowUpRightIcon className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                 </a>
               ) : (
                 <div className="flex items-center gap-3 py-5">
-                  <LinkedInIcon className="h-4 w-4 text-[#737373]" />
+                  <LinkedInIcon className="h-4 w-4 text-muted" />
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                       LinkedIn
                     </p>
-                    <p className="mt-0.5 text-sm text-[#595959]">
+                    <p className="mt-0.5 text-sm text-secondary">
                       Configurable profile URL
                     </p>
                   </div>
@@ -296,8 +296,8 @@ export default function Contact() {
             transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <div className="border border-[#E5E5E5] bg-[#F7F7F7] p-7 sm:p-10">
-              <p className="mb-6 border-l-2 border-[#111111] pl-3.5 text-xs leading-5 text-[#595959]">
+            <div className="border border-line bg-surface p-7 sm:p-10">
+              <p className="mb-6 border-l-2 border-accent pl-3.5 text-xs leading-5 text-secondary">
                 This form uses a client-side <code className="font-mono">mailto:</code>{" "}
                 fallback — submitting opens a pre-filled draft in your email app rather
                 than sending via a backend server.
@@ -318,7 +318,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#111111]"
+                      className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
                     >
                       Name *
                     </label>
@@ -336,11 +336,11 @@ export default function Contact() {
                         invalidFields.name ? "contact-name-error" : undefined
                       }
                       placeholder="Your name"
-                      className="form-control mt-2 w-full border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#111111] placeholder:text-[#737373] transition-colors focus:border-[#111111] focus:outline-none"
+                      className="form-control mt-2 w-full border border-line bg-card px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none"
                     />
                     <p
                       id="contact-name-error"
-                      className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-[#111111]"
+                      className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-ink"
                     >
                       <AlertIcon />
                       <span>{ERROR_MESSAGES.name}</span>
@@ -350,13 +350,13 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#111111]"
+                      className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
                     >
                       Email *
                     </label>
                     <span
                       id="contact-email-hint"
-                      className="mt-1 block text-xs text-[#595959]"
+                      className="mt-1 block text-xs text-secondary"
                     >
                       Format: you@example.com
                     </span>
@@ -376,11 +376,11 @@ export default function Contact() {
                           : "contact-email-hint"
                       }
                       placeholder="you@example.com"
-                      className="form-control mt-1.5 w-full border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#111111] placeholder:text-[#737373] transition-colors focus:border-[#111111] focus:outline-none"
+                      className="form-control mt-1.5 w-full border border-line bg-card px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none"
                     />
                     <p
                       id="contact-email-error"
-                      className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-[#111111]"
+                      className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-ink"
                     >
                       <AlertIcon />
                       <span>{ERROR_MESSAGES.email}</span>
@@ -391,7 +391,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#111111]"
+                    className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
                   >
                     Subject *
                   </label>
@@ -408,11 +408,11 @@ export default function Contact() {
                       invalidFields.subject ? "contact-subject-error" : undefined
                     }
                     placeholder="Project collaboration, opportunity, or question"
-                    className="form-control mt-2 w-full border border-[#E5E5E5] bg-white px-4 py-3 text-sm text-[#111111] placeholder:text-[#737373] transition-colors focus:border-[#111111] focus:outline-none"
+                    className="form-control mt-2 w-full border border-line bg-card px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none"
                   />
                   <p
                     id="contact-subject-error"
-                    className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-[#111111]"
+                    className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-ink"
                   >
                     <AlertIcon />
                     <span>{ERROR_MESSAGES.subject}</span>
@@ -422,7 +422,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#111111]"
+                    className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
                   >
                     Message *
                   </label>
@@ -439,11 +439,11 @@ export default function Contact() {
                       invalidFields.message ? "contact-message-error" : undefined
                     }
                     placeholder="Tell me a little about what you'd like to discuss..."
-                    className="form-control mt-2 w-full resize-y border border-[#E5E5E5] bg-white px-4 py-3 text-sm leading-6 text-[#111111] placeholder:text-[#737373] transition-colors focus:border-[#111111] focus:outline-none"
+                    className="form-control mt-2 w-full resize-y border border-line bg-card px-4 py-3 text-sm leading-6 text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none"
                   />
                   <p
                     id="contact-message-error"
-                    className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-[#111111]"
+                    className="field-error mt-2 items-center gap-1.5 text-xs font-medium text-ink"
                   >
                     <AlertIcon />
                     <span>{ERROR_MESSAGES.message}</span>
@@ -453,7 +453,7 @@ export default function Contact() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-2 bg-[#111111] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+                    className="inline-flex cursor-pointer items-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"
                   >
                     <MailIcon className="h-4 w-4" />
                     <span>Open Email Draft</span>
@@ -465,7 +465,7 @@ export default function Contact() {
                     disabled={
                       !formData.name && !formData.email && !formData.subject && !formData.message
                     }
-                    className="inline-flex cursor-pointer items-center gap-2 border border-[#111111] bg-white px-5 py-3.5 text-sm font-medium text-[#111111] transition-colors hover:bg-[#111111] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex cursor-pointer items-center gap-2 border border-accent bg-card px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-accent-fg disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {copied ? (
                       <>
@@ -485,7 +485,7 @@ export default function Contact() {
                   <p
                     role="status"
                     aria-live="polite"
-                    className="border border-[#111111] bg-white px-4 py-3 text-xs leading-5 text-[#111111]"
+                    className="border border-accent bg-card px-4 py-3 text-xs leading-5 text-ink"
                   >
                     {statusMessage}
                   </p>

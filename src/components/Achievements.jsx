@@ -7,7 +7,7 @@ export default function Achievements() {
     <section
       id="achievements"
       tabIndex={-1}
-      className="border-t border-[#E5E5E5] bg-white py-20 sm:py-24 lg:py-32"
+      className="border-t border-line bg-canvas py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         <SectionHeader
@@ -16,7 +16,7 @@ export default function Achievements() {
           heading="Milestones & participation."
         />
 
-        <ol className="divide-y divide-[#E5E5E5] border-y border-[#E5E5E5]">
+        <ol className="divide-y divide-line border-y border-line">
           {ACHIEVEMENTS.map((item, idx) => (
             <motion.li
               key={item.id}
@@ -31,19 +31,19 @@ export default function Achievements() {
               className="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-8 sm:py-10"
             >
               <div className="sm:col-span-3">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#111111]">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink">
                   {item.period}
                 </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#737373]">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                   {item.category}
                 </p>
               </div>
 
               <div className="sm:col-span-9">
-                <h3 className="text-xl font-bold tracking-[-0.02em] text-[#111111] sm:text-2xl">
+                <h3 className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#595959] sm:text-[15px]">
+                <p className="mt-2 max-w-2xl text-sm leading-7 text-secondary sm:text-[15px]">
                   {item.details}
                 </p>
               </div>

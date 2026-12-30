@@ -13,7 +13,22 @@
       content="Kamlesh Arvind Mestri, Kamlesh Mestri, Cloud, DevOps, MSc IT, Network Digital Twin, Zyrio, Traffic Tornado, Portfolio"
     />
     <meta name="author" content="Kamlesh Arvind Mestri" />
-    <meta name="theme-color" content="#111111" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        var saved = null;
+        try {
+          saved = localStorage.getItem("color-scheme");
+        } catch (e) {}
+        var theme = saved === "dark" ? "dark" : "light";
+        if (meta) meta.setAttribute("content", theme);
+        if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#0A0A0A" : "#FFFFFF");
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
