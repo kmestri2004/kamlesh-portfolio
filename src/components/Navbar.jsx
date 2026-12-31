@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS, SITE_CONFIG } from "../data/portfolio";
 import { CloseIcon, MenuIcon } from "./Icons";
@@ -10,6 +10,65 @@ export default function Navbar() {
   const [isStuck, setIsStuck] = useState(false);
   const menuButtonRef = useRef(null);
   const headerRef = useRef(null);
+  const mobileNavRef = useRef(null);
+
+  const scrollToSection = useCallback(
+    (href, { instant = false, updateHistory = true } = {}) => {
+      const id = href?.startsWith("#") ? href.slice(1) : "";
+      if (!id) return false;
+
+      const target = document.getElementById(id);
+      if (!target) return false;
+
+      const headerHeight =
+        headerRef.current?.getBoundingClientRect().height || 72;
+      const targetTop = Math.max(
+        0,
+        target.getBoundingClientRect().top + window.scrollY - headerHeight
+      );
+      const prefersReducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      window.scrollTo({
+        top: targetTop,
+        behavior: instant || prefersReducedMotion ? "auto" : "smooth",
+      });
+
+      setActiveHref(`#${id}`);
+
+      if (updateHistory && window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`);
+      }
+
+      if (typeof target.focus === "function") {
+        target.focus({ preventScroll: true });
+      }
+
+      return true;
+    },
+    []
+  );
+
+  const handleNavClick = useCallback(
+    (event, href, closeMobileMenu = false) => {
+      const id = href?.startsWith("#") ? href.slice(1) : "";
+      if (!id || !document.getElementById(id)) return;
+
+      event.preventDefault();
+
+      if (closeMobileMenu) {
+        setMenuOpen(false);
+        // Wait a frame so the drawer starts closing without affecting scroll math
+        window.requestAnimationFrame(() => {
+          scrollToSection(href);
+        });
+      } else {
+        scrollToSection(href);
+      }
+    },
+    [scrollToSection]
+  );
 
   useEffect(() => {
     // Fallback for scroll-state(stuck: top) in browsers without CSS scroll-state queries
@@ -20,6 +79,33 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    // Restore section position reliably when refreshing on a hash URL or using Back/Forward
+    const handleHashNavigation = () => {
+      const hash = window.location.hash;
+      if (hash && hash.length > 1) {
+        scrollToSection(hash, { instant: true, updateHistory: false });
+      }
+    };
+
+    if (window.location.hash && window.location.hash.length > 1) {
+      const raf = window.requestAnimationFrame(() => {
+        scrollToSection(window.location.hash, {
+          instant: true,
+          updateHistory: false,
+        });
+      });
+      window.addEventListener("hashchange", handleHashNavigation);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        window.removeEventListener("hashchange", handleHashNavigation);
+      };
+    }
+
+    window.addEventListener("hashchange", handleHashNavigation);
+    return () => window.removeEventListener("hashchange", handleHashNavigation);
+  }, [scrollToSection]);
 
   useEffect(() => {
     // Scrollspy state synced for aria-current + fallback styling
@@ -98,10 +184,20 @@ export default function Navbar() {
       }
     };
 
+    const handlePointerDown = (event) => {
+      const clickedToggle = menuButtonRef.current?.contains(event.target);
+      const clickedMenu = mobileNavRef.current?.contains(event.target);
+      if (!clickedToggle && !clickedMenu) {
+        setMenuOpen(false);
+      }
+    };
+
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("resize", handleResize);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("resize", handleResize);
     };
   }, [menuOpen]);
@@ -111,17 +207,18 @@ export default function Navbar() {
       ref={headerRef}
       className={`site-header-shell ${isStuck ? "is-stuck" : ""}`}
     >
-      <div className="site-header-bar">
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-6 sm:px-8 lg:px-12">
+      <div className="site-header-bar relative">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 lg:px-12">
           <a
             href="#home"
+            onClick={(event) => handleNavClick(event, "#home", menuOpen)}
             aria-label={`${SITE_CONFIG.fullName} — Back to top`}
             className="text-xl font-black tracking-[-0.06em] text-ink transition-opacity hover:opacity-70"
           >
             {SITE_CONFIG.brand}
           </a>
 
-          <div className="flex items-center gap-3 lg:gap-7">
+          <div className="flex items-center gap-2 sm:gap-3 lg:gap-7">
             <nav
               aria-label="Primary navigation"
               className="nav-scrollspy hidden items-center gap-6 lg:flex xl:gap-8"
@@ -132,6 +229,7 @@ export default function Navbar() {
                   <a
                     key={link.href}
                     href={link.href}
+                    onClick={(event) => handleNavClick(event, link.href)}
                     aria-current={isActive ? "true" : "false"}
                     className={`relative py-1 text-[13px] tracking-[0.01em] transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-200 ${
                       isActive
@@ -164,22 +262,23 @@ export default function Navbar() {
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
+              ref={mobileNavRef}
               id="mobile-navigation"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-line bg-canvas lg:hidden"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 top-full z-50 border-t border-b border-line bg-canvas shadow-lg lg:hidden"
             >
-              <ul className="mx-auto flex max-w-7xl flex-col divide-y divide-line px-6 sm:px-8">
+              <ul className="mx-auto flex max-w-7xl flex-col divide-y divide-line px-4 sm:px-8">
                 {NAV_LINKS.map((link) => {
                   const isActive = activeHref === link.href;
                   return (
                     <li key={link.href}>
                       <a
                         href={link.href}
-                        onClick={() => setMenuOpen(false)}
+                        onClick={(event) => handleNavClick(event, link.href, true)}
                         aria-current={isActive ? "true" : "false"}
                         className={`flex items-center justify-between py-4 text-sm tracking-[0.01em] transition-colors ${
                           isActive

@@ -72,20 +72,20 @@ export default function Hero() {
         className="z-0 text-ink opacity-[0.42]"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Top label + minimal configurable availability indicator */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 sm:mb-9">
-            <p className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-muted">
-              <span className="inline-block h-px w-8 shrink-0 bg-accent" aria-hidden="true" />
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2.5 sm:mb-9 sm:gap-4">
+            <p className="flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted sm:gap-3 sm:text-xs sm:tracking-[0.22em]">
+              <span className="inline-block h-px w-6 shrink-0 bg-accent sm:w-8" aria-hidden="true" />
               <span>{SITE_CONFIG.heroLabel}</span>
             </p>
 
-            <p className="inline-flex items-center gap-2.5 border border-line bg-canvas px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
+            <p className="inline-flex items-center gap-2 border border-line bg-canvas px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-secondary sm:gap-2.5 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.14em]">
               <span
                 className={`h-1.5 w-1.5 shrink-0 ${
                   availability.isAvailable ? "bg-accent" : "border border-muted bg-transparent"
@@ -100,19 +100,22 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* Primary editorial display heading + personal portrait */}
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-8">
-              <h1 className="text-[clamp(2.65rem,9vw,8rem)] font-black leading-[0.9] tracking-[-0.06em] text-ink">
+          {/* Primary editorial display heading + personal portrait (side-by-side on mobile and desktop) */}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-6 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-8">
+              <h1 className="text-[clamp(1.75rem,8.4vw,3rem)] font-black leading-[0.9] tracking-[-0.06em] text-ink sm:text-[clamp(3rem,8.2vw,5.25rem)] lg:text-[clamp(4.5rem,8.5vw,8rem)]">
                 <span className="block">{SITE_CONFIG.firstName}</span>
                 <span className="block text-display-muted">{SITE_CONFIG.lastName}</span>
               </h1>
+              <p className="mt-3 text-xs font-semibold leading-snug tracking-[-0.01em] text-ink sm:hidden">
+                {SITE_CONFIG.heroTitle}
+              </p>
             </div>
 
-            <div className="lg:col-span-4 lg:justify-self-end">
-              <figure className="group w-full max-w-[240px] sm:max-w-[260px] lg:max-w-[280px]">
-                <div className="overflow-hidden rounded-lg border border-line bg-surface p-2 transition-colors duration-300 group-hover:border-accent">
-                  <div className="aspect-[4/5] overflow-hidden rounded-[6px] bg-card">
+            <div className="shrink-0 lg:col-span-4 lg:justify-self-end">
+              <figure className="group w-[96px] min-[360px]:w-[108px] min-[390px]:w-[116px] min-[420px]:w-[128px] sm:w-[190px] md:w-[220px] lg:w-[260px]">
+                <div className="overflow-hidden rounded-lg border border-line bg-surface p-1 transition-colors duration-300 group-hover:border-accent sm:p-2">
+                  <div className="aspect-[3/4] overflow-hidden rounded-[6px] bg-card">
                     <img
                       src="/profile.jpg"
                       alt="Portrait of Kamlesh Mestri"
@@ -127,32 +130,32 @@ export default function Hero() {
           </div>
 
           {/* Subtitle, description, CTAs, and social links */}
-          <div className="mt-8 grid grid-cols-1 gap-8 border-t border-line pt-7 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="mt-6 grid grid-cols-1 gap-6 border-t border-line pt-5 sm:mt-8 sm:gap-8 sm:pt-7 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="lg:col-span-7">
-              <p className="text-lg font-semibold tracking-[-0.015em] text-ink sm:text-xl md:text-2xl">
+              <p className="hidden text-lg font-semibold tracking-[-0.015em] text-ink sm:block sm:text-xl md:text-2xl">
                 {SITE_CONFIG.heroTitle}
               </p>
-              <p className="mt-3 max-w-xl text-base leading-7 text-secondary">
+              <p className="max-w-xl text-sm leading-6 text-secondary sm:mt-3 sm:text-base sm:leading-7">
                 {SITE_CONFIG.heroDescription}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2.5 bg-accent px-6 py-3.5 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+                  className="inline-flex items-center gap-2 bg-accent px-4 py-3 text-xs font-medium text-accent-fg transition-colors hover:bg-accent-hover sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   <span>Explore My Work</span>
-                  <ArrowUpRightIcon className="h-4 w-4" />
+                  <ArrowUpRightIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </a>
 
                 <a
                   href={SITE_CONFIG.resumeUrl}
                   download={SITE_CONFIG.resumeFileName}
                   onClick={handleResumeDownload}
-                  className="inline-flex items-center gap-2.5 border border-accent bg-canvas px-6 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-accent-fg"
+                  className="inline-flex items-center gap-2 border border-accent bg-canvas px-4 py-3 text-xs font-medium text-ink transition-colors hover:bg-accent hover:text-accent-fg sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   <span>Download Resume</span>
-                  <DownloadIcon className="h-4 w-4" />
+                  <DownloadIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </a>
               </div>
 
